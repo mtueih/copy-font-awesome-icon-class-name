@@ -4,7 +4,7 @@
     "description": "The extended name, which is displayed on the management page and the store."
   },
   "extensionDescription": {
-    "message": "Insert a button in the icon details interface of Font Awesome. Clicking this button allows you to copy the class name of the current icon with one click.",
+    "message": "Adds a button to Font Awesome icon pages to copy the current icon's class name with one click.",
     "description": "The description of the extension."
   },
   "cpyBtnTooltipText": {

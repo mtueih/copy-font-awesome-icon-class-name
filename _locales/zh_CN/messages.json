@@ -4,7 +4,7 @@
     "description": "扩展的名称，显示在管理页面和商店。"
   },
   "extensionDescription": {
-    "message": "在 Font Awesome 的图标详情界面中添加一个按钮。点击该按钮，即可一键复制当前图标的类名。",
+    "message": "在 Font Awesome 图标详情页添加按钮，一键复制当前图标的类名。",
     "description": "该扩展的描述。"
   },
   "cpyBtnTooltipText": {
