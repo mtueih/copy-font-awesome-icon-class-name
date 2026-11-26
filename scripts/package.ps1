@@ -22,6 +22,24 @@ $sharedDirs = @("background-scripts", "content-scripts", "_locales")
 $iconFiles = Get-ChildItem (Join-Path $root "icons") -Filter "icon-*.png"
 $targets = if ($Target -eq "all") { @("chromium", "firefox") } else { @($Target) }
 
+function Assert-LocaleDescriptions {
+  $localesDir = Join-Path $root "_locales"
+
+  foreach ($localeDir in Get-ChildItem $localesDir -Directory) {
+    $messagesPath = Join-Path $localeDir.FullName "messages.json"
+    $messages = Get-Content $messagesPath -Raw | ConvertFrom-Json
+    $description = $messages.extensionDescription.message
+
+    if (-not $description) {
+      throw "Locale $($localeDir.Name) 缺少 extensionDescription"
+    }
+
+    if ($description.Length -gt 132) {
+      throw "Locale $($localeDir.Name) 的 extensionDescription 长度为 $($description.Length)，超过 132 个字符"
+    }
+  }
+}
+
 function New-Stage {
   param([string]$TargetName)
 
@@ -137,6 +155,8 @@ function Assert-Package {
 }
 
 try {
+  Assert-LocaleDescriptions
+
   foreach ($targetName in $targets) {
     $stage = New-Stage -TargetName $targetName
     $outputPath = Join-Path $outDir "copy-font-awesome-icon-class-name-$version-$targetName.zip"
