@@ -38,11 +38,26 @@ The extension is not yet published on the Chrome Web Store or the Microsoft Edge
 
 ## Development
 
-The extension uses a single `manifest.json` that works in both Firefox and Chromium-based browsers:
+The source `manifest.json` keeps both background declarations so the extension can be loaded directly in Firefox and Chromium-based browsers:
 
 - `background.scripts` is used by Firefox (event page), while `background.service_worker` is used by Chrome and Edge.
 - The scripts normalize the extension API namespace with `globalThis.browser ??= globalThis.chrome`.
 - PNG icons are used because Chromium does not support SVG icons in the manifest.
+
+### Packaging
+
+Chromium store validators reject the Firefox-only `background.scripts` key in Manifest V3, so do not upload a ZIP created directly from the repository root. Generate browser-specific packages instead:
+
+```powershell
+pwsh ./scripts/package.ps1
+```
+
+Outputs:
+
+- `web-ext-artifacts/copy-font-awesome-icon-class-name-<version>-chromium.zip` — for Chrome Web Store and Microsoft Edge Add-ons
+- `web-ext-artifacts/copy-font-awesome-icon-class-name-<version>-firefox.zip` — for Firefox Add-ons
+
+The script removes `background.scripts` and `browser_specific_settings` from the Chromium package, and removes `background.service_worker` from the Firefox package.
 
 ## License
 
