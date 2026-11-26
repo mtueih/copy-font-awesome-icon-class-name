@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: ISC
 // Copyright (c) 2026, mtueih
 
-// 扩展的 UUID。
-const EXTENSION_UUID = browser.i18n.getMessage("@@extension_id");
+// 统一扩展 API 的命名空间：
+// Firefox 提供 browser；Chrome / Edge 等浏览器可能仅提供 chrome。
+globalThis.browser ??= globalThis.chrome;
+
+// 扩展的 ID（Firefox 中为 UUID）。
+const EXTENSION_ID = browser.runtime.id;
 // 原网站中「图标 URL 复制按钮」的选择器。
 // （「图标类名复制按钮」将会插入到其后。）
 const URL_CPY_BTN_SELECTOR = ".copy-button";
@@ -18,19 +22,19 @@ const ICON_CLASS_NAME_REGEX = /=["{](.+)["}]/;
 // 指定类名是第几个捕获组。
 const ICON_CLASS_NAME_REGEX_GROUP = 1;
 // 「图标类名复制按钮」的唯一 ID，用于防止重复插入。
-// （使用「扩展的 UUID」以防止冲突。）
-const UNIQUE_CPY_BTN_ID = `cpy-btn-Extension-${EXTENSION_UUID}`;
+// （使用「扩展的 ID」以防止冲突。）
+const UNIQUE_CPY_BTN_ID = `cpy-btn-Extension-${EXTENSION_ID}`;
 // 「用于美化「图标类名复制按钮」样式的一系列 CSS」的 style 标签的唯一 ID。
 // （用于防止重复插入。）
-// （使用「扩展的 UUID」以防止冲突。）
-const UNIQUE_CPY_BTN_STYLE_ID = `cpy-btn-style-Extension-${EXTENSION_UUID}`;
+// （使用「扩展的 ID」以防止冲突。）
+const UNIQUE_CPY_BTN_STYLE_ID = `cpy-btn-style-Extension-${EXTENSION_ID}`;
 // 唯一按钮状态类名，防止冲突。
 // 悬停状态类名，用于维持悬浮气泡。
-const UNIQUE_CPY_BTN_HOVER_CLASS = `hover-Extension-${EXTENSION_UUID}`;
+const UNIQUE_CPY_BTN_HOVER_CLASS = `hover-Extension-${EXTENSION_ID}`;
 // 复制成功时类名，用于差异化按钮样式。
-const UNIQUE_CPY_BTN_SUCCESS_CLASS = `copy-success-Extension-${EXTENSION_UUID}`;
+const UNIQUE_CPY_BTN_SUCCESS_CLASS = `copy-success-Extension-${EXTENSION_ID}`;
 // 复制失败时类名，用于差异化按钮样式。
-const UNIQUE_CPY_BTN_FAIL_CLASS = `copy-fail-Extension-${EXTENSION_UUID}`;
+const UNIQUE_CPY_BTN_FAIL_CLASS = `copy-fail-Extension-${EXTENSION_ID}`;
 // 按钮状态改变的持续时间。
 const CPY_BTN_STATUS_DURATION = 1000;
 
